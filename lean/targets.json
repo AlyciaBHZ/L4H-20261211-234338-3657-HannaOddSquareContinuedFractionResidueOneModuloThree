@@ -9,5 +9,33 @@
   "harness_revision": "d1b183641e0034958572fd9d11ea0f424bd7d938",
   "repository": "lean4human/L4H-20261211-234338-3657-HannaOddSquareContinuedFractionResidueOneModuloThree",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "written-result",
+      "reading": {
+        "en": {
+          "statement": "Let $A(x)=\\sum_{n\\ge0}a(n)x^n$ be the ordinary generating function of OEIS A338636. It is the unique series in $\\mathbb{Z}[[x]]$ with $a(0)=1$ satisfying the continued-fraction relation\n$$\n1=A(x)-\\cfrac{x}{A(x)-\\cfrac{3^2x}{A(x)-\\cfrac{5^2x}{A(x)-\\cfrac{7^2x}{A(x)-\\ddots}}}}.\n$$\n\nLet $b(k)=\\mathrm{A191107}(k)$ for $k\\ge1$. The sequence $b$ lists in increasing order the smallest set of positive integers containing $1$ and containing both $3m-2$ and $3m+1$ whenever it contains $m$.\n\nProve that for every positive integer $n$ the following equivalence holds.\n$$\na(n)\\equiv 1\\pmod{3}\n\\quad\\Longleftrightarrow\\quad\n\\exists\\, k\\in\\mathbb{Z}_{\\ge1}\\;\\; n=b(k).\n$$",
+          "title": "Hanna’s conjecture on coefficients congruent to one modulo three in OEIS A338636",
+          "value": "At every positive index, the coefficient of the normalized odd-square continued fraction is congruent to one modulo three exactly when the index occurs in the one-based enumeration of OEIS A191107."
+        },
+        "zh": {
+          "statement": "设 $A(x)=\\sum_{n\\ge0}a(n)x^n$ 是 OEIS A338636 的普通生成函数。它是 $\\mathbb{Z}[[x]]$ 中满足 $a(0)=1$ 及下列连分数关系的唯一形式幂级数。\n$$\n1=A(x)-\\cfrac{x}{A(x)-\\cfrac{3^2x}{A(x)-\\cfrac{5^2x}{A(x)-\\cfrac{7^2x}{A(x)-\\ddots}}}}.\n$$\n\n对 $k\\ge1$，记 $b(k)=\\mathrm{A191107}(k)$。数列 $b$ 按递增顺序列出满足下述条件的最小正整数集合。该集合含有 $1$，且每当它含有 $m$ 时，也含有 $3m-2$ 和 $3m+1$。\n\n证明对每个正整数 $n$，下列等价关系成立。\n$$\na(n)\\equiv 1\\pmod{3}\n\\quad\\Longleftrightarrow\\quad\n\\exists\\, k\\in\\mathbb{Z}_{\\ge1}\\;\\; n=b(k).\n$$",
+          "title": "Hanna 关于 OEIS A338636 系数模三余一的猜想",
+          "value": "对每个正下标，归一化奇数平方连分数的系数模三余一，当且仅当该下标是 OEIS A191107 从第一项开始列出的某一项。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Paul D. Hanna"
+        ],
+        "locator": "OEIS A338636, second item in the Formula section. The Name section defines the continued fraction.",
+        "path": "README.md",
+        "prior_credit": "Paul D. Hanna is credited as the author of the OEIS entry. Lien-Hung Su gave the written solution in the Comments section on November 12, 2026.",
+        "revision": "481728f4177e15e7149b21a258b37023e11454ba",
+        "sha256": "c77058a2193545ca4243f95cc3ba329e047d6109ce0c5ed8b12ffe125ea24673"
+      },
+      "state": "preparing",
+      "target_digest": "783ed31be5827d2724324b6806a8ce2f65a7b60201856681c5689fb1cc38a25e"
+    }
+  }
 }
