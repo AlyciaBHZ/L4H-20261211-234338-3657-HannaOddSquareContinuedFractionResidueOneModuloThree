@@ -1,0 +1,61 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "零次系数等于一，既确定归一化，也保证尾项的形式逆从单位常数项开始。",
+      "clause": "normalized-series",
+      "conclusion": "存在唯一子句落实题面所称的唯一生成级数，并给后续系数分类指定对象。",
+      "definitions": "A 的普通生成函数系数是相应次数的整数系数，常数项固定为一。",
+      "dependencies": "仅依赖整数形式幂级数、常数项与有限尾项单位逆的定义，固定上游已有存在唯一工作。",
+      "hypotheses": "对象必须满足全部有限深度的系数关系，同时具有常数项一。",
+      "nonvacuity": "固定生成级数声明构造了归一化对象，并有独立唯一性声明确认这一对象。",
+      "quantifiers": "Lean 要求存在且仅存在一个满足归一化定义的整数形式幂级数。",
+      "scope_and_credit": "原始生成关系在 Hanna 条目名称栏。冻结稿将其唯一性显式纳入命题以确定系数对象。",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "深度零仍比较零次和一次。首个内层权重是九，紧接外层权重一。",
+      "clause": "finite-depth-equations",
+      "conclusion": "外层常数级数一与扣除形式变量乘首个尾项逆所得级数逐项相合。",
+      "definitions": "零深度返回 A。递推取下标后继的前一深度尾项的单位逆，乘奇数平方与形式变量后从 A 扣除。",
+      "dependencies": "依赖乘形式变量使稳定次数增加一，以及单位常数项形式逆保持已相同的系数。",
+      "hypotheses": "常数项一使每个尾项的逆有意义。比较时次数是自然数，并且至多为深度加一。",
+      "nonvacuity": "每个新增内层只影响更高次数，固定上游的稳定性声明给出相容的系数解释。",
+      "quantifiers": "有限尾项对自然数深度递归，并在外层从下标一开始。每个深度都量化至深度加一的全部次数。",
+      "scope_and_credit": "这是 Hanna 条目名称栏的连分数定义。冻结稿用逐系数截断保存其形式级数含义。",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "下标一使所有求和项为零，首项为一。下标零由最终存在量词的下界排除。",
+      "clause": "one-based-enumeration",
+      "conclusion": "二进制倍增与倍增加一对应集合生成的三倍减二和三倍加一，给出 A191107 全部元素。",
+      "definitions": "将下标减一的二进制位逐位读作三进制位，乘三加一，对应 Lean 中的位提取与幂权。",
+      "dependencies": "二进制最高不同位也决定换成三进制后的大小顺序，有限和因此逐项给出递增枚举。",
+      "hypotheses": "下标至少为一，减一与自然数减法一致，高于所用范围的二进制位均为零。",
+      "nonvacuity": "起点一已经位于集合中。每个非零二进制输入可通过逐位去除末位回到零，故生成规则可达全部值。",
+      "quantifiers": "枚举从正整数下标开始，有限和遍历所有小于枚举下标的非负二进制位。",
+      "scope_and_credit": "原题第 245 行引用 A191107，同一原文链接说明其生成规则。冻结稿把枚举写成显式算式。",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "次数零的常数项虽然也余一，原文明确排除它。次数一与枚举第一项均保留。",
+      "clause": "residue-one-equivalence",
+      "conclusion": "等价式要求余一时存在相应枚举下标，也要求每个枚举值处的系数余一。",
+      "definitions": "整数系数取正模数三的余数。右侧使用按 A191107 规则给出的递增枚举。",
+      "dependencies": "使用已经核对的尾项系数关系和数位枚举。Su 的签名评论给出模三书面论证及下标解释。",
+      "hypotheses": "次数大于零，且系数来自满足指定连分数和常数项归一化的整数形式幂级数。",
+      "nonvacuity": "存在唯一子句使级数前提可满足。深度零的一次系数关系给出首个正次系数为一。",
+      "quantifiers": "对满足生成级数定义的对象和每个正自然数次数量化。右侧存在一个至少为一的自然数枚举下标。",
+      "scope_and_credit": "来自 Hanna 原条目 Formula 第二条，Su 的后续评论单独归功。模八与模三余二各有独立原句。",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "a3a344850c9603568d1d077274f5acf748918264a03f13f1f114641c31f5c76b",
+  "repository": "lean4human/L4H-20261211-234338-3657-HannaOddSquareContinuedFractionResidueOneModuloThree",
+  "reviewer_operation": "site-review-IhPQiH6rNGaBIYV7apGj9QnqMv_ijL46Ef11OCxoe0w",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "冻结目标覆盖 Hanna 的 OEIS A338636 原文第二条猜想。名称栏给出奇数平方连分数，条目起始下标和首项确定归一化。冻结稿的有限尾项定义给出每个深度的系数含义，Lean 显式要求相应整数级数存在唯一。原文要求逐个正下标的模三余一双向分类，Lean 保留正下标、整数取余、双向等价和从一开始的存在见证。原文链接给出 A191107 的起点与两条生成规则，显式数位枚举等价于按递增顺序列出其最小封闭集合。Su 的评论记录后续独立署名的书面解答。",
+  "source_digest": "712f37f8da753b8dfac5364b8c3e69380adf8ad824e8d6cd04e8606ebd4ff365",
+  "target_id": "proposition"
+}

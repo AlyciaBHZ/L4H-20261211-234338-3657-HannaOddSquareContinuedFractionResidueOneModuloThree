@@ -1,0 +1,93 @@
+{
+  "clauses": [
+    {
+      "excerpt": "Let $A(x)=\\sum_{n\\ge0}a(n)x^n$ be the ordinary generating function of OEIS A338636. It is the unique series in $\\mathbb{Z}[[x]]$ with $a(0)=1$ satisfying the continued-fraction relation\n$$\n1=A(x)-\\cfrac{x}{A(x)-\\cfrac{3^2x}{A(x)-\\cfrac{5^2x}{A(x)-\\cfrac{7^2x}{A(x)-\\ddots}}}}.\n$$",
+      "id": "normalized-series",
+      "lean_fragment": "  (∃! A : PowerSeries ℤ, definesSeries A) ∧",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For integers $j\\ge1$ and $d\\ge0$, define the finite tails by\n$$\nT_{j,0}(x)=A(x),\\qquad\nT_{j,d+1}(x)=A(x)-(2j+1)^2 x\\,T_{j+1,d}(x)^{-1}.\n$$\nEach tail has constant term one, so its inverse exists over the integers. The defining relation means that for every $d\\ge0$, the series $1$ and $A(x)-x\\,T_{1,d}(x)^{-1}$ agree in every degree from zero through $d+1$.",
+      "id": "finite-depth-equations",
+      "lean_fragment": "  let tail := fun (A : PowerSeries ℤ) (depth : ℕ) =>\n    Nat.rec (motive := fun _ => ℕ → PowerSeries ℤ)\n      (fun _ => A)\n      (fun _ previous j =>\n        A - PowerSeries.C (((2 * j + 1 : ℕ) : ℤ) ^ 2) * PowerSeries.X *\n          PowerSeries.invOfUnit (previous (j + 1)) 1)\n      depth\n  let definesSeries := fun (A : PowerSeries ℤ) =>\n    PowerSeries.constantCoeff A = 1 ∧\n      ∀ d n : ℕ, n ≤ d + 1 →\n        PowerSeries.coeff n (1 : PowerSeries ℤ) =\n          PowerSeries.coeff n (A - PowerSeries.X * PowerSeries.invOfUnit (tail A d 1) 1)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The increasing enumeration used in the Lean target has the explicit form\n$$\nb(k)=1+3\\sum_{j=0}^{k-1}\n\\left(\\left\\lfloor\\frac{k-1}{2^j}\\right\\rfloor\\bmod 2\\right)3^j\n\\qquad(k\\ge1).\n$$\nReading the binary digits of $k-1$ as ternary digits gives the increasing enumeration of the numbers with only zero and one as ternary digits. Multiplying these numbers by three and adding one gives exactly the set specified for $b$.",
+      "id": "one-based-enumeration",
+      "lean_fragment": "  let indexAt : ℕ → ℕ := fun k =>\n    1 + 3 * Finset.sum (Finset.range k) (fun j =>\n      if ((k - 1) / 2 ^ j) % 2 = 1 then 3 ^ j else 0)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Prove that for every positive integer $n$ the following equivalence holds.\n$$\na(n)\\equiv 1\\pmod{3}\n\\quad\\Longleftrightarrow\\quad\n\\exists\\, k\\in\\mathbb{Z}_{\\ge1}\\;\\; n=b(k).\n$$",
+      "id": "residue-one-equivalence",
+      "lean_fragment": "    ∀ A : PowerSeries ℤ, definesSeries A →\n      ∀ n : ℕ, 0 < n →\n        (PowerSeries.coeff n A % 3 = 1 ↔\n          ∃ k : ℕ, 1 ≤ k ∧ n = indexAt k)",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-dff7d55732af38fc75eb4482688f2c5bf80d8f56",
+  "reading": {
+    "en": {
+      "contribution": "The frozen proposition specifies the unique normalized integer series through finite tails and states the classification in both directions using the increasing enumeration of A191107.",
+      "credit": "Paul D. Hanna is credited for the original conjecture in the OEIS entry. Lien-Hung Su gave the later written solution in a signed comment on November 12, 2026.",
+      "motivation": "The conjecture identifies exactly which positive indices have a coefficient congruent to one modulo three in the odd-square continued fraction.",
+      "statement": "Let $A(x)=\\sum_{n\\ge0}a(n)x^n$ be the ordinary generating function of OEIS A338636. It is the unique series in $\\mathbb{Z}[[x]]$ with $a(0)=1$ satisfying the continued-fraction relation\n$$\n1=A(x)-\\cfrac{x}{A(x)-\\cfrac{3^2x}{A(x)-\\cfrac{5^2x}{A(x)-\\cfrac{7^2x}{A(x)-\\ddots}}}}.\n$$\n\nLet $b(k)=\\mathrm{A191107}(k)$ for $k\\ge1$. The sequence $b$ lists in increasing order the smallest set of positive integers containing $1$ and containing both $3m-2$ and $3m+1$ whenever it contains $m$.\n\nProve that for every positive integer $n$ the following equivalence holds.\n$$\na(n)\\equiv 1\\pmod{3}\n\\quad\\Longleftrightarrow\\quad\n\\exists\\, k\\in\\mathbb{Z}_{\\ge1}\\;\\; n=b(k).\n$$",
+      "title": "Hanna’s conjecture on coefficients congruent to one modulo three in OEIS A338636"
+    },
+    "zh": {
+      "contribution": "冻结命题以有限尾项规定唯一的归一化整数形式幂级数，并用数列 A191107 的递增枚举写出双向分类。",
+      "credit": "原猜想归功于条目作者 Paul D. Hanna。Lien-Hung Su 在二〇二六年十一月十二日的署名评论中给出书面解答。",
+      "motivation": "这条猜想刻画奇数平方连分数定义的生成函数在哪些正下标处的系数模三余一。",
+      "statement": "设 $A(x)=\\sum_{n\\ge0}a(n)x^n$ 是 OEIS A338636 的普通生成函数。它是 $\\mathbb{Z}[[x]]$ 中满足 $a(0)=1$ 及下列连分数关系的唯一形式幂级数。\n$$\n1=A(x)-\\cfrac{x}{A(x)-\\cfrac{3^2x}{A(x)-\\cfrac{5^2x}{A(x)-\\cfrac{7^2x}{A(x)-\\ddots}}}}.\n$$\n\n对 $k\\ge1$，记 $b(k)=\\mathrm{A191107}(k)$。数列 $b$ 按递增顺序列出满足下述条件的最小正整数集合。该集合含有 $1$，且每当它含有 $m$ 时，也含有 $3m-2$ 和 $3m+1$。\n\n证明对每个正整数 $n$，下列等价关系成立。\n$$\na(n)\\equiv 1\\pmod{3}\n\\quad\\Longleftrightarrow\\quad\n\\exists\\, k\\in\\mathbb{Z}_{\\ge1}\\;\\; n=b(k).\n$$",
+      "title": "Hanna 关于 OEIS A338636 系数模三余一的猜想"
+    }
+  },
+  "repository": "lean4human/L4H-20261211-234338-3657-HannaOddSquareContinuedFractionResidueOneModuloThree",
+  "review_scope": {
+    "boundary_cases": "零次用于归一化。分类从一次开始，枚举第一项为一。深度零的截断比较包含零次和一次。",
+    "correspondence": {
+      "conclusion": "正次系数模三余一当且仅当该下标出现在 A191107 中。",
+      "correspondence": "Lean 目标同时要求生成级数存在唯一，并对满足定义的级数保留原猜想的两个逻辑方向。",
+      "definitions": "整数普通形式幂级数由常数项一和有限尾项系数关系确定。数位枚举给出原文引用的递增数列。",
+      "hypotheses": "系数来自该归一化生成级数。系数下标为正，作为见证的枚举下标从一开始。",
+      "reviewer": "site-review-IhPQiH6rNGaBIYV7apGj9QnqMv_ijL46Ef11OCxoe0w",
+      "scope": "本题覆盖 Formula 第二条的全部正次数。第一条模八猜想和第三条模三余二猜想各有独立题号。",
+      "source_statement": "Hanna 在 OEIS A338636 的 Formula 栏第二条提出正下标处的模三余一分类。"
+    },
+    "dependencies": "有限尾项的稳定性使逐系数方程对应原连分数。A191107 的生成规则与显式三进制枚举对应。",
+    "domains": "生成级数的系数在整数环。次数和有限深度为自然数，分类次数和枚举见证均为正自然数。",
+    "nonvacuity": "Lean 独立要求归一化级数存在且唯一。固定上游的生成方程与唯一性声明覆盖此定义。",
+    "preparer": "site-publication-dff7d55732af38fc75eb4482688f2c5bf80d8f56",
+    "reviewer": "site-review-IhPQiH6rNGaBIYV7apGj9QnqMv_ijL46Ef11OCxoe0w",
+    "source_sha256": "712f37f8da753b8dfac5364b8c3e69380adf8ad824e8d6cd04e8606ebd4ff365",
+    "target_digest": "783ed31be5827d2724324b6806a8ce2f65a7b60201856681c5689fb1cc38a25e"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Paul D. Hanna"
+    ],
+    "locator": "OEIS A338636, second item in the Formula section. The Name section defines the continued fraction.",
+    "path": "README.md",
+    "prior_credit": "Paul D. Hanna is credited as the author of the OEIS entry. Lien-Hung Su gave the written solution in the Comments section on November 12, 2026.",
+    "revision": "dff7d55732af38fc75eb4482688f2c5bf80d8f56",
+    "sha256": "712f37f8da753b8dfac5364b8c3e69380adf8ad824e8d6cd04e8606ebd4ff365"
+  },
+  "source_digest": "712f37f8da753b8dfac5364b8c3e69380adf8ad824e8d6cd04e8606ebd4ff365",
+  "sources": {
+    "README.md": {
+      "sha256": "712f37f8da753b8dfac5364b8c3e69380adf8ad824e8d6cd04e8606ebd4ff365"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\ndef wishpool_target_prop : Prop :=\n  let tail := fun (A : PowerSeries ℤ) (depth : ℕ) =>\n    Nat.rec (motive := fun _ => ℕ → PowerSeries ℤ)\n      (fun _ => A)\n      (fun _ previous j =>\n        A - PowerSeries.C (((2 * j + 1 : ℕ) : ℤ) ^ 2) * PowerSeries.X *\n          PowerSeries.invOfUnit (previous (j + 1)) 1)\n      depth\n  let definesSeries := fun (A : PowerSeries ℤ) =>\n    PowerSeries.constantCoeff A = 1 ∧\n      ∀ d n : ℕ, n ≤ d + 1 →\n        PowerSeries.coeff n (1 : PowerSeries ℤ) =\n          PowerSeries.coeff n (A - PowerSeries.X * PowerSeries.invOfUnit (tail A d 1) 1)\n  let indexAt : ℕ → ℕ := fun k =>\n    1 + 3 * Finset.sum (Finset.range k) (fun j =>\n      if ((k - 1) / 2 ^ j) % 2 = 1 then 3 ^ j else 0)\n  (∃! A : PowerSeries ℤ, definesSeries A) ∧\n    ∀ A : PowerSeries ℤ, definesSeries A →\n      ∀ n : ℕ, 0 < n →\n        (PowerSeries.coeff n A % 3 = 1 ↔\n          ∃ k : ℕ, 1 ≤ k ∧ n = indexAt k)\n",
+    "state": "preparing",
+    "target_digest": "783ed31be5827d2724324b6806a8ce2f65a7b60201856681c5689fb1cc38a25e"
+  },
+  "target_id": "proposition"
+}
