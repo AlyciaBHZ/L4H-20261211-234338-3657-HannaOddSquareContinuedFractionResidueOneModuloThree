@@ -11,7 +11,7 @@
   "schema": "mathesis.paper-targets.v1",
   "targets": {
     "proposition": {
-      "kind": "written-result",
+      "kind": "open-question",
       "reading": {
         "en": {
           "statement": "Let $A(x)=\\sum_{n\\ge0}a(n)x^n$ be the ordinary generating function of OEIS A338636. It is the unique series in $\\mathbb{Z}[[x]]$ with $a(0)=1$ satisfying the continued-fraction relation\n$$\n1=A(x)-\\cfrac{x}{A(x)-\\cfrac{3^2x}{A(x)-\\cfrac{5^2x}{A(x)-\\cfrac{7^2x}{A(x)-\\ddots}}}}.\n$$\n\nLet $b(k)=\\mathrm{A191107}(k)$ for $k\\ge1$. The sequence $b$ lists in increasing order the smallest set of positive integers containing $1$ and containing both $3m-2$ and $3m+1$ whenever it contains $m$.\n\nProve that for every positive integer $n$ the following equivalence holds.\n$$\na(n)\\equiv 1\\pmod{3}\n\\quad\\Longleftrightarrow\\quad\n\\exists\\, k\\in\\mathbb{Z}_{\\ge1}\\;\\; n=b(k).\n$$",
@@ -31,8 +31,8 @@
         "locator": "OEIS A338636, second item in the Formula section. The Name section defines the continued fraction.",
         "path": "README.md",
         "prior_credit": "Paul D. Hanna is credited as the author of the OEIS entry. Lien-Hung Su gave the written solution in the Comments section on November 12, 2026.",
-        "revision": "481728f4177e15e7149b21a258b37023e11454ba",
-        "sha256": "c77058a2193545ca4243f95cc3ba329e047d6109ce0c5ed8b12ffe125ea24673"
+        "revision": "dff7d55732af38fc75eb4482688f2c5bf80d8f56",
+        "sha256": "712f37f8da753b8dfac5364b8c3e69380adf8ad824e8d6cd04e8606ebd4ff365"
       },
       "state": "preparing",
       "target_digest": "783ed31be5827d2724324b6806a8ce2f65a7b60201856681c5689fb1cc38a25e"
