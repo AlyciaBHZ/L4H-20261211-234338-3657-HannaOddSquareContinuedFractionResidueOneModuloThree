@@ -24,6 +24,30 @@
           "value": "对每个正下标，归一化奇数平方连分数的系数模三余一，当且仅当该下标是 OEIS A191107 从第一项开始列出的某一项。"
         }
       },
+      "review": {
+        "boundary_cases": "零次用于归一化。分类从一次开始，枚举第一项为一。深度零的截断比较包含零次和一次。",
+        "correspondence": {
+          "conclusion": "正次系数模三余一当且仅当该下标出现在 A191107 中。",
+          "correspondence": "Lean 目标同时要求生成级数存在唯一，并对满足定义的级数保留原猜想的两个逻辑方向。",
+          "definitions": "整数普通形式幂级数由常数项一和有限尾项系数关系确定。数位枚举给出原文引用的递增数列。",
+          "hypotheses": "系数来自该归一化生成级数。系数下标为正，作为见证的枚举下标从一开始。",
+          "reviewer": "site-review-IhPQiH6rNGaBIYV7apGj9QnqMv_ijL46Ef11OCxoe0w",
+          "scope": "本题覆盖 Formula 第二条的全部正次数。第一条模八猜想和第三条模三余二猜想各有独立题号。",
+          "source_statement": "Hanna 在 OEIS A338636 的 Formula 栏第二条提出正下标处的模三余一分类。"
+        },
+        "dependencies": "有限尾项的稳定性使逐系数方程对应原连分数。A191107 的生成规则与显式三进制枚举对应。",
+        "domains": "生成级数的系数在整数环。次数和有限深度为自然数，分类次数和枚举见证均为正自然数。",
+        "evidence": {
+          "audit_sha256": "c54beed9a4381ae90d499ef4a44bb7aebf4c2908aa1febfaea4cbed8ab1ff000",
+          "owner_pull_request": 1,
+          "proposal_sha256": "a3a344850c9603568d1d077274f5acf748918264a03f13f1f114641c31f5c76b"
+        },
+        "nonvacuity": "Lean 独立要求归一化级数存在且唯一。固定上游的生成方程与唯一性声明覆盖此定义。",
+        "preparer": "site-publication-dff7d55732af38fc75eb4482688f2c5bf80d8f56",
+        "reviewer": "site-review-IhPQiH6rNGaBIYV7apGj9QnqMv_ijL46Ef11OCxoe0w",
+        "source_sha256": "712f37f8da753b8dfac5364b8c3e69380adf8ad824e8d6cd04e8606ebd4ff365",
+        "target_digest": "783ed31be5827d2724324b6806a8ce2f65a7b60201856681c5689fb1cc38a25e"
+      },
       "source": {
         "authors": [
           "Paul D. Hanna"
@@ -34,7 +58,7 @@
         "revision": "dff7d55732af38fc75eb4482688f2c5bf80d8f56",
         "sha256": "712f37f8da753b8dfac5364b8c3e69380adf8ad824e8d6cd04e8606ebd4ff365"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "783ed31be5827d2724324b6806a8ce2f65a7b60201856681c5689fb1cc38a25e"
     }
   }
