@@ -44,3 +44,31 @@ The portal freezes the statement below and registers the exact [Lean target](../
     \qquad(k\ge1).
     $$
     Reading the binary digits of $k-1$ as ternary digits gives the increasing enumeration of the numbers with only zero and one as ternary digits. Multiplying these numbers by three and adding one gives exactly the set specified for $b$.
+
+## Source attribution
+
+Authors: Paul D. Hanna
+
+Location: OEIS A338636, second item in the Formula section. The Name section defines the continued fraction.
+
+Registration kind: `open-question`
+
+Paul D. Hanna is credited as the author of the OEIS entry. Lien-Hung Su gave the written solution in the Comments section on November 12, 2026.
+
+Previous manuscript commit: `481728f4177e15e7149b21a258b37023e11454ba`
+
+## 中文题面
+
+设 $A(x)=\sum_{n\ge0}a(n)x^n$ 是 OEIS A338636 的普通生成函数。它是 $\mathbb{Z}[[x]]$ 中满足 $a(0)=1$ 及下列连分数关系的唯一形式幂级数。
+$$
+1=A(x)-\cfrac{x}{A(x)-\cfrac{3^2x}{A(x)-\cfrac{5^2x}{A(x)-\cfrac{7^2x}{A(x)-\ddots}}}}.
+$$
+
+对 $k\ge1$，记 $b(k)=\mathrm{A191107}(k)$。数列 $b$ 按递增顺序列出满足下述条件的最小正整数集合。该集合含有 $1$，且每当它含有 $m$ 时，也含有 $3m-2$ 和 $3m+1$。
+
+证明对每个正整数 $n$，下列等价关系成立。
+$$
+a(n)\equiv 1\pmod{3}
+\quad\Longleftrightarrow\quad
+\exists\, k\in\mathbb{Z}_{\ge1}\;\; n=b(k).
+$$
